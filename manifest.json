@@ -1,0 +1,18 @@
+{
+  "background_color": "#3fb1a7",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "PosyMart",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Kasir",
+  "start_url": "/",
+  "theme_color": "#3fb1a7",
+  "description": "Aplikasi kasir, stok, pelanggan, dan laporan toko PosyMart, lalu biarkan Background Color dan Theme Color di #3FB1A7 sesuai warna utama aplikasi.\nVerification: Kolom Name, Short Name, dan Description sudah terisi tanpa tanda merah wajib.",
+  "lang": "id",
+  "categories": [
+    "business",
+    "developer tools",
+    "finance"
+  ]
+}
