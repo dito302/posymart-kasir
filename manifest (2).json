@@ -1,0 +1,30 @@
+{
+  "background_color": "#3fb1a7",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "PosyMart",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Kasir",
+  "start_url": "/",
+  "theme_color": "#3fb1a7",
+  "description": "Aplikasi kasir, stok, pelanggan, dan laporan toko PosyMart",
+  "lang": "id",
+  "categories": [
+    "business",
+    "developer tools",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "android/android-launchericon-192-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "android/android-launchericon-512-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
