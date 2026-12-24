@@ -4,47 +4,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PosyMart Kasir (Demo)</title>
 <style>
-:root{--bg:#f4f8fb;--cd:#ffffff;--tx:#0f172a;--mu:#64748b;--br:#dbe7f0;--pr:#0284c7;--pd:#0369a1;--pl:#e0f2fe;--up:#16a34a;--dn:#dc2626;--sh:0 2px 8px rgba(2,132,199,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1520;--cd:#122030;--tx:#f1f5f9;--mu:#94a3b8;--br:#22384f;--pl:#132f4c;--sh:none}}
-:root[data-theme="dark"]{--bg:#0b1520;--cd:#122030;--tx:#f1f5f9;--mu:#94a3b8;--br:#22384f;--pl:#132f4c;--sh:none}
+:root{--bg:#f4f8fb;--cd:#ffffff;--tx:#0f172a;--mu:#64748b;--br:rgba(2,132,199,.22);--pr:#0284c7;--pd:#0369a1;--pl:rgba(2,132,199,.13);--up:#16a34a;--dn:#dc2626;--sh:0 2px 10px rgba(2,132,199,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex}
-.sb{width:220px;flex:none;background:linear-gradient(180deg,var(--pr) 0%,var(--pd) 100%);color:#fff;display:flex;flex-direction:column;padding:18px 12px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;overflow-y:auto;box-shadow:2px 0 14px rgba(0,0,0,.1)}
+.sb{width:220px;flex:none;background:linear-gradient(180deg,var(--pr) 0%,var(--pd) 100%);color:#fff;display:flex;flex-direction:column;padding:18px 12px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;overflow-y:auto}
 .logo{font-size:19px;font-weight:700;padding:4px 10px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sb a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.92);cursor:pointer;margin-bottom:3px;font-weight:500;transition:background .15s ease}
+.sb a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.92);cursor:pointer;margin-bottom:3px;font-weight:500}
 .sb a:hover{background:rgba(255,255,255,.14)}
 .sb a i{font-style:normal;filter:grayscale(1) brightness(10);width:18px;text-align:center}
-.sb a.on{background:#ffffff;color:var(--pd);font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.08)}.sb a.on i{filter:none}
-.help{margin-top:auto;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:11px;font-size:12px;cursor:pointer;transition:background .15s}
-.help:hover{background:rgba(255,255,255,.24)}
-.me{background:#ffffff;color:#0f172a;border-radius:12px;padding:9px 10px;margin-top:10px;display:flex;gap:9px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.sb a.on{background:#fff;color:var(--pd);font-weight:600}.sb a.on i{filter:none}
+.help{margin-top:auto;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:11px;font-size:12px;cursor:pointer}
+.me{background:#fff;color:#0f172a;border-radius:12px;padding:9px 10px;margin-top:10px;display:flex;gap:9px;align-items:center}
 .av{width:32px;height:32px;border-radius:50%;background:var(--pl);color:var(--pd);display:grid;place-items:center;font-weight:700;flex:none}
 .mn{flex:1;min-width:0;height:100%;overflow-y:auto;padding:16px 22px calc(22px + env(safe-area-inset-bottom,0px))}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:16px;background:var(--cd);border:1px solid var(--br);border-radius:16px;padding:12px 16px;box-shadow:var(--sh)}
-.top h1{font-size:17px;margin:0;color:var(--tx)}.top .m{margin:2px 0 0}
-.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--br);background:var(--cd);color:var(--pd);box-shadow:var(--sh);position:relative;font-size:16px;cursor:pointer;flex:none;display:grid;place-items:center}
-.ib:hover{background:var(--pl)}
+.top h1{font-size:17px;margin:0}.top .m{margin:2px 0 0}
+.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--br);background:var(--cd);color:var(--pd);position:relative;font-size:16px;cursor:pointer;flex:none;display:grid;place-items:center}
 .bd{position:absolute;top:-5px;right:-5px;background:var(--pr);color:#fff;border-radius:9px;font-size:10px;min-width:17px;height:17px;line-height:17px;font-style:normal;font-weight:700}
 .srch{flex:1;max-width:320px;margin-left:auto;background:var(--bg);border:1px solid var(--br);border-radius:10px;padding:0 12px;display:flex;align-items:center;height:38px;gap:6px}
 .srch input{border:0;background:none;margin:0;padding:0;height:36px;color:var(--tx);font-size:14px;outline:0;flex:1;min-width:0}
-.srch kbd{font-size:11px;color:var(--mu);border:1px solid var(--br);background:var(--cd);border-radius:5px;padding:1px 6px}
 .cd{background:var(--cd);border-radius:16px;box-shadow:var(--sh);padding:16px;margin-bottom:14px;border:1px solid var(--br)}
 .st{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.st .cd{margin:0;display:flex;gap:12px;align-items:center}
 .ic{width:44px;height:44px;border-radius:12px;background:var(--pl);color:var(--pd);border:1px solid var(--br);display:grid;place-items:center;font-size:19px;flex:none}
-.v{font-size:21px;font-weight:700;color:var(--tx)}.m{color:var(--mu);font-size:12px}.up{color:var(--up);font-size:11px;font-weight:600}.dn{color:var(--dn);font-size:11px;font-weight:600}
+.v{font-size:21px;font-weight:700}.m{color:var(--mu);font-size:12px}.up{color:var(--up);font-size:11px;font-weight:600}.no{color:var(--dn)}
 .pos{display:grid;grid-template-columns:5fr 6fr;gap:14px;margin-top:14px;align-items:start}.pos .cd{margin:0}
 .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--br)}
-.it:last-child{border-bottom:0}
 .th{width:44px;height:44px;border-radius:12px;background:var(--pl);color:var(--pd);display:grid;place-items:center;font-size:22px;flex:none;overflow:hidden}
-.th img{width:100%;height:100%;object-fit:cover;display:block}
 .q{display:flex;align-items:center;gap:6px}.q button{width:26px;height:26px;border-radius:8px;border:1px solid var(--br);background:var(--bg);color:var(--pd);font-weight:700;cursor:pointer}
-.q button:hover{background:var(--pl)}
-.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}
-.tab{padding:7px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--br);color:var(--mu);cursor:pointer;white-space:nowrap;font-size:13px;font-weight:500}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tab{padding:7px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--br);color:var(--mu);cursor:pointer;white-space:nowrap;font-size:13px}
 .tab.on{background:var(--pr);border-color:var(--pr);color:#fff}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
-.pc{border:1px solid var(--br);background:var(--cd);border-radius:14px;padding:9px;cursor:pointer;position:relative;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
-.pc:hover{transform:translateY(-2px);border-color:var(--pr);box-shadow:0 6px 16px rgba(0,0,0,.08)}
-.pc .th{width:100%;aspect-ratio:1/1;height:auto;min-height:0;font-size:40px;margin-bottom:8px;padding:0;border-radius:11px}.pc .th img{width:100%;height:100%;object-fit:cover;border-radius:11px}.pc.o{opacity:.45}
-.pc .pl{position:absolute;right:9px;bottom:9px;width:24px;height:24px;border-radius:8px;background:var(--pr);color:#fff;display:grid;place
+.pc{border:1px solid var(--br);background:var(--cd);border-radius:14px;padding:9px;cursor:pointer;position:relative}
+.pc .th{width:100%;aspect-ratio:1/1;height:auto;font-size:40px;margin-bottom:8px;border-radius:11px}.pc.o{opacity:.45}
+.pc .pl{position:absolute;right:9px;bottom:9px;width:24px;height:24px;border-radius:8px;background:var(--pr);color:#fff;display:grid;place-items:center;font-weight:700}
+.b{background:linear-gradient(180deg,var(--pr),var(--pd));color:#fff;border:0;border-radius:11px;padding:11px 15px;font-weight:600;font-size:14px;cursor:pointer}
+.b.g{background:var(--bg);color:var(--tx);border:1px solid var(--br)}.b.s{background:var(--pl);color:var(--pd);border:1px solid var(--br);padding:6px 11px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--br);border-radius:10px;background:var(--bg);color:var(--tx);font-size:14px;margin-bottom:8px;font-family:inherit}
+.tot{font-size:21px;font-weight:700;color:var(--pd)}
+.chip{display:inline-block;padding:7px 13px;border:1px solid var(--br);border-radius:20px;margin:0 6px 6px 0;cursor:pointer;background:var(--cd);font-size:12px}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.tg{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--pl);color:var(--pd)}
+.sw-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--br);cursor:pointer}
+.sw.on{border-color:var(--tx);box-shadow:0 0 0 3px var(--pl)}
+.cp-wrap{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--br);border-radius:12px;background:var(--bg);margin:10px 0}
+.cp-wrap input[type="color"]{width:48px;height:38px;padding:2px;margin:0;border-radius:8px;cursor:pointer}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+#mb{background:var(--cd);width:100%;max-width:440px;max-height:92%;overflow-y:auto;border-radius:18px;padding:18px;border:1px solid var(--br)}
+.ck{width:64px;height:64px;border-radius:50%;background:var(--pr);color:#fff;display:grid;place-items:center;font-size:32px;margin:6px auto}
+.ov{display:none}.mb{display:none}
+@media(max-width:900px){
+.sb{position:fixed;left:-235px;top:0;bottom:0;transition:left .2s}.sb.open{left:0}.ov.open{display:block;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:15}
+.mb{display:block}.st{grid-template-columns:1fr 1fr}.pos{grid-template-columns:1fr}.pos .sale{order:2}.srch{display:none}.mn{padding:12px}}
+#posySplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(145deg,var(--pd),var(--pr));color:#fff;pointer-events:none;transition:opacity .3s ease}
+#posySplash.hide{opacity:0}
+</style>
+</head>
+<body>
+<div id="posySplash"><b>PosyMart Kasir · Demo</b><small>Memuat mode Admin...</small></div>
+<aside class="sb" id="sb"></aside><div class="ov" id="ov" onclick="menu(0)"></div>
+<div class="mn" id="mn"></div>
+<div id="modal"><div id="mb"></div></div>
+<script>
+const STORAGE_KEY='posy_demo',SESS_KEY='posy_demo_sess',DEFAULT_THEME='#0284c7';
+const THEME_PRESETS=[{name:'Biru',hex:'#0284c7'},{name:'Hijau',hex:'#16a34a'},{name:'Ungu',hex:'#7c3aed'},{name:'Oranye',hex:'#ea580c'},{name:'Merah',hex:'#dc2626'},{name:'Pink',hex:'#db2777'},{name:'Teal',hex:'#0d9488'},{name:'Gelap',hex:'#334155'}];
+const $=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n||0).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null,ME=null,pg='dash',cart={},q='',cat='Semua',dsc='',pay='Tunai';
+try{S=JSON.parse(localStorage.getItem(STORAGE_KEY))}catch(e){S=null}
+const save=()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S))}catch(e){}};
+const P=id=>S&&S.p?S.p.find(x=>x.id==id):null,C=id=>S&&S.c?S.c.find(x=>x.id==id):null;
+const dk=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const fd=t=>new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const NAV=[['dash','▦','Dasbor'],['sales','🏷','Penjualan'],['products','📦','Produk'],['customers','👥','Pelanggan'],['orders','🧾','Pesanan'],['reports','📈','Laporan'],['settings','⚙️','Pengaturan']];
+const PAYS={'Tunai':['Tunai'],'Digital':['QRIS','GoPay','OVO','DANA'],'Bank':['Transfer Bank','Kartu Debit']};
+const live=()=>S&&S.s?S.s.filter(s=>!s.ret):[];
+const tier=c=>c.spent>=2e6?'Gold':c.spent>=5e5?'Silver':'Bronze';
+function menu(o){$('#sb').classList.toggle('open',o);$('#ov').classList.toggle('open',o)}
+function hexToRgb(hex){const h=String(hex||DEFAULT_THEME).replace('#','').trim();const f=h.length===3?h.split('').map(c=>c+c).join(''):h;if(!/^[0-9a-fA-F]{6}$/.test(f))return{r:2,g:132,b:199,hex:DEFAULT_THEME};return{r:parseInt(f.slice(0,2),16),g:parseInt(f.slice(2,4),16),b:parseInt(f.slice(4,6),16),hex:'#'+f.toLowerCase()}}
+function applyThemeColor(hex){const{r,g,b,hex:clean}=hexToRgb(hex);const c=n=>Math.max(0,Math.min(255,n-28)).toString(16).padStart(2,'0');const root=document.documentElement;root.style.setProperty('--pr',clean);root.style.setProperty('--pd','#'+c(r)+c(g)+c(b));root.style.setProperty('--pl',`rgba(${r},${g},${b},0.13)`);root.style.setProperty('--br',`rgba(${r},${g},${b},0.22)`);root.style.setProperty('--sh',`0 2px 10px rgba(${r},${g},${b},0.09)`)}
+function setThemeColor(hex){const clean=hexToRgb(hex).hex;if(S&&S.cfg){S.cfg.themeColor=clean;save()}applyThemeColor(clean);const inp=$('#themeHexInp');if(inp)inp.value=clean.toUpperCase();const col=$('#themeColorInp');if(col)col.value=clean;document.querySelectorAll('.sw').forEach(el=>el.classList.toggle('on',el.dataset.hex===clean))}
+function openThemeModal(){const cur=(S&&S.cfg&&S.cfg.themeColor)?hexToRgb(S.cfg.themeColor).hex:DEFAULT_THEME;modal(`<div class="r"><b>🎨 Pilih Warna Tema</b><button class="b s" onclick="closeM()">Tutup</button></div><div class="sw-row">${THEME_PRESETS.map(p=>`<button type="button" class="sw ${cur===p.hex?'on':''}" data-hex="${p.hex}" title="${p.name}" style="background:${p.hex}" onclick="setThemeColor('${p.hex}')"></button>`).join('')}</div><div class="cp-wrap"><input id="themeColorInp" type="color" value="${cur}" oninput="setThemeColor(this.value)"><input id="themeHexInp" maxlength="7" value="${cur.toUpperCase()}" style="margin:0" oninput="if(/^#?[0-9a-fA-F]{6}$/.test(this.value.trim()))setThemeColor(this.value.trim())"></div><div class="r"><button class="b g" onclick="setThemeColor('${DEFAULT_THEME}')">Reset Biru</button><button class="b" onclick="closeM()">Selesai</button></div>`)}
+function resetDemo(){try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(SESS_KEY)}catch(e){}cart={};dsc='';q='';cat='Semua';demo()}
+function go(p){pg=p;menu(0);render();$('#mn').scrollTop=0}
+function modal(h){$('#mb').innerHTML=h;$('#modal').style.display='flex'}
+function closeM(){$('#modal').style.display='none'}
+$('#modal').onclick=e=>{if(e.target.id=='modal')closeM()};
+function add(id){const p=P(id);if(!p||(p.stock||0)<=0)return;const cur=Object.entries(cart).filter(([k])=>Number(k.split('|')[0])===id).reduce((a,[,n])=>a+n,0);if(cur>=p.stock)return;const k=id+'||';cart[k]=(cart[k]||0)+1;render()}
+function chg(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0)delete cart[k];render()}
+function calc(){const sub=Object.entries(cart).reduce((a,[k,n])=>{const p=P(Number(k.split('|')[0]));return a+(p?p.price*n:0)},0);const d=dsc?S.d.find(x=>x.id==dsc):null;const dv=d?Math.round(sub*d.pct/100):0;const tx=Math.round((sub-dv)*(S.cfg.tax||0)/100);return{sub,dv,tx,total:Math.max(0,sub-dv+tx)}}
+function openPay(){const k=calc();modal(`<div class="r"><b>Pembayaran Demo</b><span class="tot">${rp(k.total)}</span></div><div style="margin-top:12px">`+Object.entries(PAYS).map(([g,a])=>`<div class="m">${g}</div>`+a.map(m=>`<span class="chip ${m==pay?'on':''}" onclick="pay='${m}';openPay()">${m}</span>`).join('')).join('')+`</div><button class="b" style="width:100%;margin-top:14px" onclick="checkout()">Konfirmasi Bayar ${rp(k.total)}</button>`)}
+function checkout(){const k=calc();if(!k.sub)return;const id=++S.n,items=[];Object.entries(cart).forEach(([ck,n])=>{const p=P(Number(ck.split('|')[0]));if(p){p.stock=Math.max(0,p.stock-n);items.push({id:p.id,name:p.name,price:p.price,qty:n})}});S.s.push({id,ts:Date.now(),items,...k,pay,paid:k.total});save();cart={};closeM();modal(`<div style="text-align:center"><div class="ck">✓</div><b>Transaksi Demo Berhasil</b><div class="tot">${rp(k.total)}</div><div class="m" style="margin:8px 0 12px">Nota #${id} · ${esc(pay)}</div><button class="b" style="width:100%" onclick="closeM()">Lanjut Coba</button></div>`);render()}
+function vDash(){const t0=dk(Date.now()),A=live().filter(s=>dk(s.ts)==t0),sa=A.reduce((a,s)=>a+s.total,0),av=A.length?sa/A.length:0;const stat=[['💲','Penjualan Hari Ini',rp(sa),'<span class="up">Mode demo</span>'],['🧾','Pesanan',A.length,'<span class="m">Hari ini</span>'],['👥','Member',S.c.length,'<span class="m">Terdaftar</span>'],['🧺','Rata-rata',rp(av),'<span class="m">Per transaksi</span>']];const cats=['Semua',...new Set(S.p.map(p=>p.cat))],ql=q.toLowerCase(),L=S.p.filter(p=>(cat=='Semua'||p.cat==cat)&&p.name.toLowerCase().includes(ql));const ids=Object.keys(cart),k=calc();return`<div class="st">${stat.map(s=>`<div class="cd"><div class="ic">${s[0]}</div><div><div class="m">${s[1]}</div><div class="v">${s[2]}</div>${s[3]}</div></div>`).join('')}</div><div class="pos"><div class="cd sale"><div class="r"><b>Keranjang Kasir</b><span class="tg">${ids.length} item</span></div>${ids.length?ids.map(i=>{const p=P(Number(i.split('|')[0]));if(!p)return'';return`<div class="it"><div class="th">${esc(p.emoji)}</div><div style="flex:1"><b>${esc(p.name)}</b><div class="m">${rp(p.price)}</div></div><div class="q"><button onclick="chg('${i}',-1)">−</button><span>${cart[i]}</span><button onclick="chg('${i}',1)">+</button></div><b>${rp(p.price*cart[i])}</b></div>`}).join(''):'<div class="m" style="padding:24px 0;text-align:center">Klik produk di kanan untuk coba transaksi.</div>'}<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--br)"><div class="r m"><span>Subtotal</span><span>${rp(k.sub)}</span></div><div class="r" style="margin:6px 0"><select style="margin:0;width:62%" onchange="dsc=this.value;render()"><option value="">Tanpa diskon</option>${S.d.map(x=>`<option value="${x.id}" ${dsc==x.id?'selected':''}>${esc(x.name)} (${x.pct}%)</option>`).join('')}</select><span>${k.dv?'−'+rp(k.dv):''}</span></div><div class="r"><b>Total Bayar</b><span class="tot">${rp(k.total)}</span></div></div><div class="r" style="margin-top:12px"><button class="b g" style="flex:1" onclick="cart={};render()">Kosongkan</button><button class="b" style="flex:2" onclick="${ids.length?'openPay()':''}">Bayar ${rp(k.total)}</button></div></div><div class="cd"><div class="tabs">${cats.map(x=>`<button class="tab ${cat==x?'on':''}" onclick="cat='${x}';render()">${esc(x)}</button>`).join('')}</div><div class="gr">${L.map(p=>`<div class="pc ${p.stock<=0?'o':''}" onclick="add(${p.id})"><div class="th">${esc(p.emoji)}</div><b style="font-size:13px;display:block">${esc(p.name)}</b><div class="m">${rp(p.price)}</div><span class="pl">+</span></div>`).join('')}</div></div></div>`}
+function vSales(){const t=live().reduce((a,s)=>a+s.total,0);return`<div class="cd"><div class="m">Total Penjualan Demo</div><div class="v">${rp(t)}</div></div>`+live().slice(-15).reverse().map(s=>`<div class="cd r"><div><b>#${s.id} · ${esc(s.pay)}</b><div class="m">${fd(s.ts)}</div></div><b>${rp(s.total)}</b></div>`).join('')}
+function vProd(){return`<div class="cd"><b>Produk Demo (${S.p.length})</b>`+S.p.map(p=>`<div class="r it"><div><b>${esc(p.emoji)} ${esc(p.name)}</b><div class="m">${esc(p.cat)} · stok ${p.stock}</div></div><b>${rp(p.price)}</b></div>`).join('')+`</div>`}
+function vCust(){return S.c.map(c=>`<div class="cd r"><div><b>${esc(c.name)}</b> <span class="tg">${tier(c)}</span><div class="m">${c.visits} kunjungan · ${rp(c.spent)}</div></div><b>${c.pts} poin</b></div>`).join('')}
+function vOrd(){return vSales()}
+function vRep(){const t=live().reduce((a,s)=>a+s.total,0);return`<div class="cd"><b>Laporan Omzet Demo</b><div class="v">${rp(t)}</div><div class="m">${live().length} transaksi aktif</div></div>`}
+function vSet(){const cur=(S&&S.cfg&&S.cfg.themeColor)?hexToRgb(S.cfg.themeColor).hex:DEFAULT_THEME;return`<div class="cd"><b>🎨 Warna Tampilan</b><div class="sw-row">${THEME_PRESETS.map(p=>`<button type="button" class="sw ${cur===p.hex?'on':''}" data-hex="${p.hex}" title="${p.name}" style="background:${p.hex}" onclick="setThemeColor('${p.hex}')"></button>`).join('')}</div><div class="cp-wrap"><input id="themeColorInp" type="color" value="${cur}" oninput="setThemeColor(this.value)"><input id="themeHexInp" maxlength="7" value="${cur.toUpperCase()}" style="margin:0" oninput="if(/^#?[0-9a-fA-F]{6}$/.test(this.value.trim()))setThemeColor(this.value.trim())"></div><button class="b g" onclick="setThemeColor('${DEFAULT_THEME}')">Reset Biru</button></div><div class="cd"><b>Reset Demo</b><div class="m" style="margin:6px 0 10px">Kembalikan data contoh ke kondisi awal.</div><button class="b" onclick="resetDemo()">♻️ Reset Data Demo</button></div>`}
+function head(){const n=Object.values(cart).reduce((a,b)=>a+b,0);return`<div class="top"><button class="ib mb" onclick="menu(1)">☰</button><div><h1>${pg=='dash'?'Halo, '+esc(ME.name)+' 👋':(NAV.find(x=>x[0]==pg)||['',''])[2]}</h1><div class="m">Simulasi interaktif · Aman dicoba</div></div><div class="srch"><span>🔍</span><input placeholder="Cari produk..." value="${esc(q)}" oninput="q=this.value;if(pg!='dash')pg='dash';render()"></div><button class="ib" title="Ubah Warna" onclick="openThemeModal()">🎨</button><button class="ib" onclick="go('dash')">🛒${n?`<i class="bd">${n}</i>`:''}</button></div>`}
+function render(){if(!S||!Array.isArray(S.p)||!S.p.length)demo();ME=(S.u&&S.u[0])||{id:1,name:'Admin Demo',role:'Admin'};applyThemeColor((S.cfg&&S.cfg.themeColor)||DEFAULT_THEME);$('#sb').innerHTML=`<div class="logo">🛍 ${esc(S.cfg.store)} <span style="font-size:10px;background:#fff;color:var(--pd);padding:2px 7px;border-radius:99px">DEMO</span></div>`+NAV.map(n=>`<a class="${pg==n[0]?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}</a>`).join('')+`<div class="help" onclick="openThemeModal()"><b>🎨 Ganti Tema</b><br>Ubah warna sesuka hati</div><div class="me"><div class="av">A</div><div><b>${esc(ME.name)}</b><div style="font-size:11px;color:var(--pr)">Admin · Aktif</div></div></div><a onclick="resetDemo()" style="margin-top:8px"><i>♻️</i>Reset Demo</a>`;const V={dash:vDash,sales:vSales,products:vProd,customers:vCust,orders:vOrd,reports:vRep,settings:vSet};$('#mn').innerHTML=head()+(V[pg]||vDash)()}
+function demo(){const N=[['Cappuccino',28000,'Kopi','☕'],['Latte',30000,'Kopi','🥛'],['Americano',22000,'Kopi','☕'],['Bagel',22000,'Makanan','🥯'],['Sandwich',32000,'Makanan','🥪'],['Jus Jeruk',20000,'Minuman','🍊'],['Kue Cokelat',30000,'Dessert','🍰'],['Cookie',12000,'Dessert','🍪']];S={p:N.map((n,i)=>({id:1000+i,name:n[0],price:n[1],cat:n[2],emoji:n[3],stock:40})),s:[],c:[{id:1,name:'Budi Santoso',pts:42,spent:620000,visits:9},{id:2,name:'Sari Dewi',pts:130,spent:2300000,visits:21}],d:[{id:1,name:'Promo Member',pct:10}],u:[{id:1,name:'Admin Demo',role:'Admin'}],cfg:{store:'PosyMart',tax:8,themeColor:DEFAULT_THEME},n:0};const now=Date.now();for(let i=0;i<5;i++){const p=S.p[i%S.p.length];S.s.push({id:++S.n,ts:now-i*36e5,items:[{id:p.id,name:p.name,price:p.price,qty:1}],sub:p.price,dv:0,tx:Math.round(p.price*.08),total:Math.round(p.price*1.08),pay:'QRIS',paid:Math.round(p.price*1.08)})}save();render()}
+render();
+const sp=$('#posySplash');if(sp){setTimeout(()=>sp.classList.add('hide'),250);setTimeout(()=>sp.remove(),600)}
+</script>
+</body>
+</html>
